@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 💕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('kami.jpg') center/cover no-repeat fixed;
+min-height:100vh;
+overflow:hidden;
+color:white;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+text-align:center;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:58px;
+margin-bottom:15px;
+text-shadow:0 0 18px pink;
+}
+
+p{
+max-width:700px;
+line-height:1.8;
+font-size:18px;
+}
+
+.box{
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+max-width:700px;
+width:100%;
+box-shadow:0 0 25px rgba(255,192,203,.35);
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin-top:15px;
+font-size:16px;
+outline:none;
+}
+
+button{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#ff4fa0;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff2f8d;
+}
+
+#error{
+margin-top:10px;
+color:#ffd4e8;
+display:none;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+animation:naik linear infinite;
+opacity:.7;
+}
+
+@keyframes naik{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- LOGIN -->
+<div class="page" id="page1">
+<h1>Untuk Kamu 💕 Claryan Citra Nova</h1>
+
+<div class="box">
+<p>Masukkan tanggal jadian kita dulu ya sayang 🌸</p>
+<input type="date" id="dateInput">
+<div id="error">Tanggal salah 🥺 coba ingat lagi yaa</div>
+<button onclick="cekTanggal()">Buka Pesan Cinta ✨</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+<h1>💖</h1>
+<div class="box">
+<p>
+Terima kasih sudah hadir di hidupku.  
+Sejak kamu datang, semuanya terasa lebih indah.
+</p>
+<button onclick="nextPage(2,3)">Lanjut 💕</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+<h1>🌸</h1>
+<div class="box">
+<p>
+Setiap hari bersamamu selalu punya cerita baru.  
+Dan aku suka semua hal kecil tentang kamu.
+</p>
+<button onclick="nextPage(3,4)">Lanjut 💕</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+<h1>💌</h1>
+<div class="box">
+<p>
+Kalau dunia sedang berat, aku harap kamu selalu ingat...  
+Aku akan selalu ada buat kamu.
+</p>
+<button onclick="nextPage(4,5)">Lanjut 💕</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="page5">
+<h1>🌙</h1>
+<div class="box">
+<p>
+Aku gak butuh yang sempurna.  
+Aku cuma butuh kamu.
+</p>
+<button onclick="nextPage(5,6)">Lanjut 💕</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page hidden" id="page6">
+<h1>❤️</h1>
+<div class="box">
+<p>
+17 November 2025 adalah hari terbaik,  
+karena hari itu aku mendapatkan kamu.  
+Aku sayang kamu hari ini, besok, dan seterusnya 💕
+LOVE YOU SAYANGKUHHH!!!❤️❤️
+</p>
+<button onclick="ulang()">Ulang Lagi</button>
+</div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+<source src="sayangku.mp3" type="audio/mpeg">
+</audio>>
+
+<script>
+const tanggalBenar = "2025-11-17";
+
+function cekTanggal(){
+let input = document.getElementById("dateInput").value;
+let err = document.getElementById("error");
+let music = document.getElementById("bgMusic");
+
+if(input !== tanggalBenar){
+err.style.display="block";
+return;
+}
+
+err.style.display="none";
+
+music.volume = 0.7;
+music.play().catch(()=>{});
+
+nextPage(1,2);
+}
+
+function nextPage(a,b){
+document.getElementById("page"+a).classList.add("hidden");
+document.getElementById("page"+b).classList.remove("hidden");
+}
+
+function ulang(){
+document.getElementById("page6").classList.add("hidden");
+document.getElementById("page1").classList.remove("hidden");
+document.getElementById("dateInput").value="";
+}
+
+const hearts = document.getElementById("hearts");
+
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["💕","💖","💗","💓","🌸"][Math.floor(Math.random()*5)];
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(15+Math.random()*20)+"px";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+h.style.animationDelay=Math.random()*5+"s";
+hearts.appendChild(h);
+}
+</script>
+
+</body>
+</html>
